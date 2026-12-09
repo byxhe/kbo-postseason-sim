@@ -1,3 +1,5 @@
+**English** | [한국어](README.ko.md)
+
 # KBO Postseason Simulator (가을야구연구소)
 
 A web app for working out the KBO (Korean professional baseball) postseason race yourself: which results each club still needs to make the top five, which "what if" combinations of the remaining games get a club into a given place, and what the final table is likely to look like based on win percentage and Pythagorean win expectation.
