@@ -1,0 +1,28 @@
+{
+  "requestUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=json&geometry=127.0719%2C37.5122&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=127.069%2C37.509%2C127.075%2C37.515&imageDisplay=1000%2C1000%2C96&returnGeometry=false",
+  "retrievedAt": "2026-09-09T10:00:28.114Z",
+  "imagery": [
+    {
+      "layerId": 0,
+      "layerName": "World Imagery",
+      "displayFieldName": "SOURCE_INFO",
+      "value": "Vivid Advanced",
+      "attributes": {
+        "OBJECTID": "5072949",
+        "Shape": "Polygon",
+        "DATE (YYYYMMDD)": "20260121",
+        "RESOLUTION (M)": "0.5",
+        "ACCURACY (M)": "8.47",
+        "DESCRIPTION": "WV02",
+        "SOURCE_INFO": "Vivid Advanced",
+        "SOURCE": "Vantor",
+        "SRC_DATE2": "1/21/2026",
+        "MinMapLevel": "12",
+        "MaxMapLevel": "19",
+        "DrawOrder": "80",
+        "BlockName": "DYNAMIC_ESRI_Seoul_26Q1",
+        "ReleaseName": "Raster Basemaps 2026.R04"
+      }
+    }
+  ]
+}

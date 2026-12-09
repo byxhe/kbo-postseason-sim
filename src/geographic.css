@@ -1,0 +1,13 @@
+.national-scene .geographic-map .geo-pin .geo-marker>rect,.national-map .geographic-map .geo-pin .geo-marker>rect{width:64px;height:19px;x:-32px;y:16px;opacity:1}
+.geographic-map .geo-pin .geo-marker text{font-size:8px;stroke:none;letter-spacing:0;paint-order:normal}
+.geographic-map .geo-pin .geo-marker text:last-of-type{font-size:7px;fill:#829679}
+.national-map .geographic-map .geo-pin .geo-marker text:first-of-type{fill:#607d5e}
+.national-map .geographic-map .geo-pin .geo-marker text:first-of-type{paint-order:normal;stroke:none}
+.national-scene>.geographic-map{width:76%;left:25%;height:95%;top:0}
+.national-scene .geo-pin:hover .geo-marker{filter:drop-shadow(0 2px 3px #6b9b6844)}
+.national-map .geographic-map{height:224px}
+@media(max-width:760px){.national-scene>.geographic-map{width:120%;left:-11%;top:20%;height:79%}.national-map .geographic-map{height:125px}.geographic-map .geo-pin .geo-marker>rect{width:64px;height:19px;x:-32px;y:16px}}
+@media(max-width:760px){.national-scene>.geographic-map{width:110%;left:-5%;top:17%;height:74%}.country-mode .map-title{top:auto;bottom:88px;max-width:183px;padding:9px 11px}.country-mode .map-title h2{font-size:9px}.country-mode .map-title p{display:none}.country-mode .map-title .enter-stadium{padding:5px 7px;font-size:8px;margin-top:5px}.country-mode .venue-reference{display:none}.country-mode .map-toolbar{top:168px}.country-mode .map-key{display:none}}
+.city-scene{animation:arrive-at-ballpark .65s ease-out}
+@keyframes arrive-at-ballpark{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.city-scene{animation:none}.geographic-map>g{transition:none!important}}

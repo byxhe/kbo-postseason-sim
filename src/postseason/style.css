@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Noto Sans KR',sans-serif;color:#4e3d19;background:#fcf7f2;font-synthesis:none;font-size:13px}*{box-sizing:border-box}body{margin:0}button,select,textarea{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none;color:inherit}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #dfa855;outline-offset:3px}a{color:inherit;text-decoration:none}button{transition:background .15s,transform .15s}button:not(:disabled):active{transform:translateY(1px)}.site-header{height:76px;border-bottom:1px solid #f0e6db;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1360px)/2),32px);background:#fffefb}.logo{display:flex;align-items:center;gap:5px;font-size:21px;font-weight:900;letter-spacing:-1.3px}.logo>span:first-child{font-size:27px;margin-right:5px}.logo-light{font-weight:500}.logo b{font:9px Outfit;letter-spacing:1px;background:#f6e7d7;color:#8a5f2c;padding:4px 5px;border-radius:4px;margin:4px 0 0 7px}.header-actions{display:flex;gap:20px;align-items:center}.header-actions button{display:flex;gap:7px;align-items:center;font-size:11px;color:#a87b35}.header-actions .share-button{background:#6c5322;border-radius:7px;color:white;padding:10px 15px}main{max-width:1424px;padding:0 32px;margin:auto}.page-heading{display:flex;justify-content:space-between;align-items:center;margin:34px 0 25px}.overline{font:600 10px Outfit,sans-serif;letter-spacing:2.3px;color:#b98e5b}.page-heading h1{font-size:32px;letter-spacing:-1.7px;margin:9px 0 8px;font-weight:800}.page-heading em{font-style:normal;color:#a97335}.page-heading p{font-size:12px;color:#ba8f5d;margin:0}.snapshot-badge{font-size:10px;color:#b0834b;text-align:right;line-height:1.9}.snapshot-badge strong{display:block;font-size:12px;color:#87652b}.snapshot-badge small{display:block;font-size:9px;color:#bf936b}.status-dot,.legend-dot{display:inline-block;background:#87a36d;width:6px;height:6px;border-radius:50%;margin-right:5px}.mobile-only{display:none}
+.mountain-card{position:relative;height:355px;border:1px solid #ecdfcf;border-radius:16px;overflow:hidden;background:#f9efe3}.landscape{position:absolute;inset:0;width:100%;height:100%}.scene-label{position:absolute;z-index:2;top:18px;left:24px;font:600 9px Outfit;letter-spacing:1.5px;color:#ae7f37}.scene-label i{display:inline-block;width:5px;height:5px;background:#b38c4f;border-radius:50%;margin-right:6px}.scene-label span{font:9px 'Noto Sans KR';letter-spacing:0;margin-left:10px;color:#bc9564}.hill-team{position:absolute;transform:translate(-50%,-25%);transition:left .65s ease,top .65s ease;z-index:3;text-align:center;width:86px}.hill-team :is(svg,.team-logo){filter:drop-shadow(0 4px 2px #243f3020);display:block;margin:auto}.team-logo{object-fit:contain;width:52px;height:52px}.rank-bubble{position:absolute;top:-7px;left:9px;border:1px solid #e1ddc2;background:#fffdf0;box-shadow:0 2px 4px #4c604015;padding:2px 5px;border-radius:8px;font:700 11px Outfit;color:#805828}.rank-bubble span{font:8px 'Noto Sans KR';margin-left:2px}.hill-name{font-size:10px;font-weight:800;padding:3px 7px;border:1px solid #ffffff80;border-radius:5px;background:#fffdf1dd;display:inline-block;white-space:nowrap}.hill-name b{font:500 10px Outfit;color:#906c45;margin-left:4px}.rank-1 svg{width:72px;height:72px}.rank-1 .rank-bubble{background:#ffe29e;color:#855d2e}.zone{position:absolute;font-size:10px;font-weight:700;color:#9a6930;z-index:2}.zone span{font-size:9px;font-weight:400;margin-left:7px}.summit{left:35%;top:10%;color:#846b37}.middle{left:4%;top:46%;font-size:11px}.battle{left:26%;top:81%;background:#f8f4d8d9;padding:6px 12px;border-radius:20px;font-size:10px}.underworld{left:67%;top:30%;font-size:12px;color:#866947}.underworld span{display:block;font-size:9px;margin:4px 0}.graphic-note{position:absolute;bottom:9px;right:16px;color:#795f45;font-size:8px;z-index:4}.simulation-toolbar{display:flex;align-items:center;justify-content:space-between;margin:18px 0 26px;border:1px solid #eee2d4;border-radius:10px;background:#f9eee3;padding:16px 20px;gap:14px}.simulation-toolbar>div{display:flex;align-items:center;gap:9px}.simulation-toolbar strong{font-size:12px}.simulation-toolbar span{font-size:10px;color:#8f6e48;margin-left:6px}.auto{display:flex;align-items:center;gap:7px;border:1px solid #e7d7c4;border-radius:7px;background:#fffef8;padding:10px 14px;font-size:11px;font-weight:600}.auto.h2h{background:#7b5e27;color:#fffef2;border-color:#7b5e27}.auto.pyth{color:#805928}.help-button{padding:6px;color:#bb9160}.toast{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff2d8;border:1px solid #efdebb;padding:12px 16px;border-radius:8px;font-size:11px;color:#80683d;margin-bottom:18px}
+.season-content{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}.section-heading,.section-heading>div{display:flex;align-items:center;gap:8px}.section-heading{justify-content:space-between;margin-bottom:14px}.section-heading h2{font-size:17px;letter-spacing:-.6px;margin:0}.section-heading svg{color:#aa7736}.count-chip{background:#f6e7d8;color:#845f39;font:500 11px Outfit;padding:3px 6px;border-radius:5px}.calendar-tools label{font-size:10px;color:#b88c5a}.calendar-tools select{border:1px solid #ebdecf;border-radius:6px;padding:7px 23px 7px 10px;background:#fffefb;color:#86652a;margin-left:7px;font-size:11px}.calendar-caption{display:flex;justify-content:space-between;font-size:9px;color:#be9568;margin-bottom:12px}.calendar-scroll{overflow-x:auto;border:1px solid #ede0d2;border-radius:10px;background:white}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:740px}.month-strip{grid-column:1/-1;padding:17px 18px;border-bottom:1px solid #eee3d7;color:#ba8f5f;font:500 13px Outfit;display:flex;align-items:center;gap:9px}.month-strip strong{font:700 15px 'Noto Sans KR';color:#7a5c27}.month-strip span{margin-left:auto;font:9px 'Noto Sans KR';color:#c39d72}.weekday{text-align:center;font-size:11px;padding:11px;background:#fbf5ef;border-bottom:1px solid #efe5d9;color:#8b6940}.weekday.day-0,.calendar-day.day-0 .date-number{color:#985f5c}.weekday.day-6,.calendar-day.day-6 .date-number{color:#607082}.calendar-day{min-height:118px;border-right:1px solid #f0e6db;border-bottom:1px solid #f0e6db;padding:7px 5px;background:#fffefa}.calendar-day.day-6{border-right:0}.calendar-day.past{background:#faf2e9}.date-number{font:600 12px Outfit;margin:0 5px 5px;color:#a57534;display:flex;align-items:center;gap:3px}.date-number>span{font:9px 'Noto Sans KR';color:#856641}.date-number small{font:8px 'Noto Sans KR';background:#f6e8d8;color:#8b5f2c;padding:2px 4px;border-radius:3px;margin-left:auto}.empty-day{display:block;text-align:center;font-size:8px;margin-top:12px;color:#8a6941}.match{background:#faf2ea;border:1px solid #efe4d8;border-radius:5px;margin:3px 0;padding:3px}.match.decided{background:#f8ede1;border-color:#e1ccb4}.match-meta{font:8px Outfit,'Noto Sans KR';display:flex;align-items:center;justify-content:space-between;color:#8c6f52;margin-bottom:2px;gap:2px;min-height:11px}.match-meta span:last-of-type{font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.match-meta button{font-size:12px;padding:0 2px;line-height:10px;color:#936d40}.match-picks{display:flex;align-items:center;justify-content:space-between;gap:1px}.match-picks button{padding:7px 2px;border-radius:3px;font-size:10px;font-weight:700;flex:1;white-space:nowrap;color:#9a6c30}.match-picks button i{display:inline-block;width:4px;height:4px;background:var(--team);border-radius:50%;margin-right:3px;vertical-align:middle}.match-picks button:hover{background:#eee1d4}.match-picks button.winner{background:var(--team,#b58653);color:var(--team-ink,#fff)}.match-picks button.winner i{background:var(--team-ink,#fff);opacity:.85}.match-picks .draw{flex:0 0 28px;font:700 10px 'Noto Sans KR';color:#866440;padding:7px 0;border:1px solid transparent}.match-picks .draw:hover{border-color:#e0cbb4}.match-picks .draw.winner{color:#fff}.unassigned{margin:21px 0;border:1px dashed #e8d7c5;border-radius:10px;padding:18px;background:#faf2eb}.unassigned .section-heading{margin-bottom:8px}.unassigned h2{font-size:14px}.tbd-icon{font:bold 20px Outfit;color:#ae8253;border:1px solid #e5d3c1;width:23px;height:23px;text-align:center;line-height:11px;border-radius:5px}.unassigned p{font-size:10px;color:#876849;line-height:1.8;margin:8px 0 12px}.muted{font-size:9px;color:#85694b}.tbd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tbd-grid .match{padding:7px}.tbd-grid .match-picks button{font-size:11px}
+.ranking-sidebar{position:sticky;top:18px}.ranking-card{background:#fffefa;border:1px solid #ede0d3;border-radius:11px;padding:20px 17px}.ranking-card h2{font-size:16px}.sim-label{font:600 9px Outfit;color:#936d40;letter-spacing:1px;border:1px solid #e6d5c2;border-radius:4px;padding:3px 5px}.progress-description{display:flex;justify-content:space-between;align-items:center;margin-top:23px;font:500 10px Outfit;color:#8e6d48}.progress-description b{color:#966930;font:600 19px Outfit}.progress-description b span{font:9px 'Noto Sans KR';color:#8f6d4a}.progress-bar{height:5px;background:#f7ebde;border-radius:4px;margin:8px 0 18px;overflow:hidden}.progress-bar i{display:block;height:100%;background:#b68956;transition:width .3s}.standings{width:100%;border-collapse:collapse;table-layout:auto;font-size:11px;font-variant-numeric:tabular-nums}.standings th{font-weight:500}.standings thead{font-size:9px;color:#8c6e4f;border-bottom:1px solid #efe4d8}.standings thead th{padding:9px 1px}.standings tbody tr{height:39px;border-bottom:1px solid #f8ede2}.standings tbody tr.cutline{border-bottom:2px dashed #b4c69b}.standings td{text-align:center;font:500 12px Outfit;color:#936d3f;padding:5px 1px}.standings td.pct{font-weight:600;color:#86642a}.standings tbody th{text-align:left;color:#775726;font-size:11px;font-weight:700;white-space:nowrap}.standings tbody th i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px}.standings tbody sup{font-size:8px;color:#c69454}.rank-number{font:500 11px Outfit;color:#8a6f52;display:inline-grid;place-items:center;width:22px;height:22px}.rank-number.qualified{background:#ebf0df;color:#5e7044;border-radius:5px}.ranking-legend{font-size:8px;margin:13px 0;color:#b2824d;display:flex;align-items:center;gap:4px}.ranking-legend i{width:5px;height:5px;background:#97af70;border-radius:50%}.ranking-legend span{color:#8a6e51;font-size:8px}.reset-tools{display:flex;gap:8px;padding-top:13px;border-top:1px solid #f0e5db}.reset-tools button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;background:#f9efe5;padding:9px 5px;border-radius:6px;color:#b2834d}.clear-auto{display:block;font-size:9px;color:#8e6d48;text-decoration:underline;margin:12px auto 0}.ranking-footnote{font-size:8px;color:#8c6f52;line-height:1.9;margin:14px 0 0}.tip-card{display:flex;gap:11px;background:#f8ede1;border-radius:9px;padding:17px;margin:15px 0}.tip-card>span{font-size:23px}.tip-card strong{font-size:11px;color:#ac7d4a}.tip-card p{font-size:9px;line-height:1.8;color:#c29970;margin:5px 0 0}.ad-slot{min-height:105px;border:1px dashed #ebddce;border-radius:8px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#cead8b;background:#faf2ea;padding:15px}.ad-slot>span{font:8px Outfit;letter-spacing:2px}.ad-slot p{font-size:10px;margin:8px 0}.ad-slot small{font-size:8px;color:#d0b191}.ranking-sidebar .ad-slot{min-height:180px}.season-footer{border-top:1px solid #ede0d2;margin-top:40px;padding:25px 0 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:#876c4e;font-size:10px}.season-footer b{font-size:13px;color:#94672f;margin-right:14px}.season-footer button{font-size:10px;padding:0 0 0 16px}.season-footer p{flex-basis:100%;font-size:9px;color:#8b6a44;margin:0}.season-modal-backdrop{position:fixed;inset:0;background:#1c362d66;backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;z-index:99}.season-modal{position:relative;background:#fffef6;padding:33px;border-radius:15px;max-width:520px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 25px 80px #17372940}.season-modal h2{font-size:23px;letter-spacing:-1px;margin:14px 0 22px}.season-modal p{font-size:12px;line-height:1.95;color:#b1834c}.season-modal a{display:block;color:#9c6d31;font-size:12px;margin:13px 0;text-decoration:underline}.close-modal{position:absolute;right:14px;top:15px;color:#bd9465}.confirm{background:#805f28;color:white;border-radius:7px;padding:12px 18px;margin-top:10px}.season-modal textarea{width:100%;height:100px;font-size:12px;word-break:break-all;border:1px solid #e0cbb4;padding:12px;border-radius:6px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(min-width:1600px){.calendar-day{min-height:220px}.match-picks button{font-size:10px}}
+@media(max-width:1150px){.season-content{grid-template-columns:minmax(0,1fr) 300px;gap:16px}.simulation-toolbar span{display:none}.scene-label span{display:none}.middle{left:3%;font-size:9px}.underworld{font-size:10px}.graphic-note{font-size:7px}.ranking-card{padding:16px 12px}.tbd-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){main{padding:0 18px}.site-header{padding:0 18px;height:65px}.logo{font-size:18px}.header-actions{gap:8px}.header-actions>button:first-child{font-size:0;gap:0}.page-heading{margin:25px 0 20px}.page-heading h1{font-size:27px}.page-heading p{font-size:10px}.snapshot-badge{font-size:8px}.snapshot-badge strong{font-size:10px}.season-content{grid-template-columns:1fr}.ranking-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-row:1}.ranking-card{grid-row:span 2}.ranking-sidebar .tip-card{margin:0}.ranking-sidebar .ad-slot{min-height:130px}.calendar-section{min-width:0}.simulation-toolbar{padding:13px}.mountain-card{height:320px}.hill-team{width:66px}.hill-team :is(svg,.team-logo){width:52px;height:55px}.rank-1 svg{width:62px;height:62px}.rank-bubble{font-size:9px;left:2px}.hill-name{font-size:9px;padding:2px 4px}.hill-name b{font-size:8px}.battle{font-size:8px;left:24%;top:88%;padding:4px 8px}.summit{font-size:9px;left:37%}.underworld{left:64%;top:28%}.middle{top:50%;font-size:8px}.graphic-note{max-width:48%;text-align:right;line-height:1.5}.tbd-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:540px){.mobile-only{display:block}.logo{font-size:16px}.logo b{display:none}.logo>span:first-child{font-size:23px}.header-actions .share-button{font-size:9px;padding:9px}.page-heading{align-items:flex-start;gap:8px}.page-heading h1{font-size:28px;line-height:1.4}.page-heading p{font-size:10px;max-width:205px;line-height:1.8}.overline{font-size:8px;letter-spacing:1.2px}.snapshot-badge{margin-top:17px;max-width:120px;font-size:8px}.snapshot-badge strong{font-size:9px}.snapshot-badge small{font-size:7px}.mountain-card{height:280px;margin-left:-5px;margin-right:-5px}.scene-label{font-size:7px;left:13px;top:13px;letter-spacing:.5px}.hill-team{width:49px}.hill-team :is(svg,.team-logo){width:41px;height:44px}.rank-1 svg{width:48px;height:50px}.hill-name{font-size:8px;padding:2px}.hill-name b{display:none}.rank-bubble{top:-7px;font-size:8px;padding:1px 3px;border-radius:4px;left:0}.rank-bubble span{font-size:6px}.summit{font-size:7px;left:38%;top:11%;max-width:58px}.summit span{display:none}.middle{display:none}.underworld{font-size:8px;left:64%;top:27%}.underworld span{font-size:6px}.battle{font-size:7px;top:90%;left:23%;padding:3px 4px}.graphic-note{font-size:6px;bottom:5px;right:6px}.simulation-toolbar{display:block;margin:13px 0 20px}.simulation-toolbar>div:first-child{margin-bottom:11px}.simulation-toolbar strong{font-size:11px}.simulation-buttons{justify-content:space-between}.auto{font-size:10px;padding:10px}.ranking-sidebar{display:block}.ranking-sidebar .ad-slot,.ranking-sidebar .tip-card{display:none}.ranking-card{padding:17px}.standings tbody tr{height:33px}.ranking-footnote{margin-top:10px}.section-heading h2{font-size:16px}.calendar-caption{font-size:8px;gap:10px}.calendar-scroll{position:relative}.calendar-caption:after{content:'옆으로 스크롤 ↔';white-space:nowrap;color:#ad7737}.calendar-caption>span:last-child{display:none}.tbd-grid{grid-template-columns:repeat(2,1fr)}.unassigned{padding:13px}.unassigned h2{font-size:12px}.unassigned .muted{display:none}.season-footer{margin-top:25px;gap:13px}.season-footer>div:first-child span{display:block;margin-top:8px;font-size:9px}.season-footer button{padding:0 15px 0 0}.season-modal{padding:27px 23px}.season-modal h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Split workspace: terrain and standings stay beside the calendar. */
+.terrain-stack{margin-bottom:8px}.terrain-stack .mountain-card{height:260px;border-radius:12px 12px 0 0}.terrain-stack .scene-label{top:10px;left:12px;font-size:8px}.terrain-stack .scene-label span{display:none}.terrain-stack .hill-team{width:70px;transform:translate(-50%,-20%)}.terrain-stack .hill-team :is(svg,.team-logo){width:47px;height:47px}.terrain-stack .hill-name{font-size:9px;padding:1px 4px}.terrain-stack .hill-name b{font-size:9px}.terrain-stack .rank-bubble{font-size:9px;left:6px;top:0;padding:1px 4px}.mountain-caption{position:absolute;bottom:4px;left:6px;right:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 7px;font-size:8px;color:#6d4e23;background:#ffffffb8;padding:3px 5px;border-radius:5px;line-height:1.5}.mountain-caption b{font-weight:700;color:#5a411c}.cave-card{position:relative;overflow:hidden;background:#1d1630;border:1px solid #0f0b1c;border-top:0;border-radius:0 0 12px 12px;padding:10px 10px 8px}.cave-heading{display:flex;justify-content:space-between;color:#775c43;font-size:10px;margin-bottom:9px}.cave-heading span{font-size:9px}.cave-teams{display:flex;justify-content:space-around}.terrain-stack .cave-teams .hill-team{position:relative;left:auto;top:auto;transform:none;width:20%}.terrain-stack .cave-teams .hill-team :is(svg,.team-logo){height:39px;width:39px}.terrain-stack .cave-teams .hill-name b{display:none}.terrain-note{font-size:7px;text-align:center;color:#8e6845;margin:4px 0}.result-share{display:flex;justify-content:center;align-items:center;gap:8px;background:#6c5322;color:white;border-radius:8px;width:100%;padding:11px;margin-top:10px;font-weight:600}.share-preview{display:flex;flex-direction:column;gap:10px;background:#f7ebdf;border:1px solid #e8d9c8;padding:20px;border-radius:10px}.share-preview>span{font:10px Outfit;letter-spacing:2px;color:#b1814c}.share-preview strong{font-size:19px}.share-preview small,.share-panel>small{font-size:10px;color:#b88c5a}.share-options{display:grid;gap:8px}.share-options button{border:1px solid #ebdecf;border-radius:8px;padding:13px;background:#f8ecdf;font-weight:700}.share-options .kakao-share{background:#fee500;color:#392727;border-color:#fee500}.share-options .kakao-share:disabled{opacity:.65}.share-link-label{display:block;font-size:10px;color:#ad7f4a;margin-top:16px}.share-panel textarea{height:65px;margin-top:7px}.share-panel .share-hint{font-size:10px}.share-panel [role=status]{color:#855f2a;min-height:20px}
+@media(min-width:1000px){
+ .season-app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.site-header{height:58px;min-height:58px;padding:0 24px}.season-app main{width:100%;max-width:1800px;padding:0 24px;min-height:0;flex:1;display:flex;flex-direction:column}.page-heading{margin:13px 0;flex-shrink:0}.page-heading h1{font-size:24px;margin:3px 0}.page-heading p{font-size:10px}.overline{font-size:8px}.season-content{flex:1;min-height:0;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:stretch}.ranking-sidebar{position:static;min-height:0;overflow-y:auto;padding-right:5px;overscroll-behavior:contain}.calendar-section{min-height:0;min-width:0;overflow:auto;padding-right:5px;overscroll-behavior:contain}.simulation-toolbar{margin:0 0 15px;padding:12px;flex-wrap:wrap}.simulation-toolbar>div:first-child>span{display:none}.simulation-toolbar strong{font-size:11px}.auto{padding:8px 10px}.ranking-card{padding:12px}.ranking-card .section-heading{margin-bottom:8px}.ranking-card h2{font-size:14px}.progress-description{margin-top:0}.progress-description b{font-size:15px}.progress-bar{margin:5px 0 7px;height:3px}.standings tbody tr{height:25px}.standings td{padding:2px 1px;font-size:11px}.standings thead th{padding:5px 1px}.rank-number{height:20px}.ranking-legend{margin:7px 0}.reset-tools{padding-top:7px}.reset-tools button{padding:6px}.clear-auto{margin-top:7px}.ranking-footnote{margin-top:6px;line-height:1.5}.tip-card{display:none}.ranking-sidebar .ad-slot{min-height:90px;margin-top:10px}.season-footer{margin-top:8px;padding:9px 0;gap:6px;flex-shrink:0}.season-footer p{font-size:8px}.season-footer>div:first-child span{display:none}.toast{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:50;max-width:600px;width:80%;margin:0;box-shadow:0 4px 20px #354b7322}.calendar-grid{min-width:700px}
+}
+@media(max-width:999px){.season-content{display:flex;flex-direction:column;gap:22px}.ranking-sidebar{position:static;display:block;width:100%}.calendar-section{width:100%;min-width:0}.terrain-stack .mountain-card{height:240px}.terrain-stack .hill-team :is(svg,.team-logo){width:52px;height:52px}.ranking-sidebar .ad-slot{display:none}.ranking-sidebar .tip-card{display:none}.simulation-toolbar{margin-top:0}.terrain-stack{max-width:520px;margin:0 auto 12px}.terrain-stack .hill-name b{display:inline}.terrain-stack .cave-teams .hill-name b{display:none}}
+
+/* snapshot disclosure strip — replaces the removed hero block, same legal notice at 1/4 the height */.snapshot-strip{display:flex;align-items:center;font-size:10px;color:#b98f5c;margin:10px 0 12px;line-height:1.6}.snapshot-strip strong{font-weight:700;color:#87652b;margin:0 4px}
+/* simulation toolbar: active method + inline reset */.simulation-buttons{display:flex;align-items:center;gap:7px}.auto.on{background:#7b5e27;color:#fffef2;border-color:#7b5e27;box-shadow:0 0 0 2px #3f634b28}.auto.h2h:not(.on){background:#fffef8;color:#805928;border-color:#e7d7c4}.auto.clear{color:#b98f5c;background:#fffef8;padding:10px 12px}.auto.clear:disabled{opacity:.45}
+/* underworld: dark cavern behind the fallen clubs */.cavern{position:absolute;inset:0;width:100%;height:100%}.cave-card>:not(.cavern){position:relative;z-index:1}.cave-heading{color:#a394d4}.cave-card .hill-name{background:#2b2246e8;border-color:#ffffff24;color:#e8e1fb}.cave-card .hill-name b{color:#9d90c6}.cave-card .rank-bubble{background:#3a2f5c;border-color:#54457f;color:#dcd1f8;box-shadow:0 2px 4px #0000004d}.cave-card .hill-team :is(svg,.team-logo){filter:drop-shadow(0 3px 3px #00000059)}.cave-card .hill-team :is(svg,.team-logo){width:46px;height:46px}.tears{animation:tear 2.8s ease-in-out infinite}@keyframes tear{0%,100%{opacity:.6;transform:translateY(-1px)}50%{opacity:1;transform:translateY(3px)}}@media (prefers-reduced-motion:reduce){.tears{animation:none;opacity:.9}}
+@media (max-width:760px){.snapshot-strip{font-size:9px;margin:8px 0 10px}.simulation-buttons{flex-wrap:wrap}.auto.clear{padding:8px 10px}}
+/* toast fades itself out in step with the 5.5s auto-dismiss timer. *//* opacity only — the fixed variant uses transform for centring. */.toast{animation:toast-life 5.5s ease forwards}@keyframes toast-life{0%{opacity:0}5%{opacity:1}88%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.toast{animation:none}}
+/* four method buttons + reset must fit one row on desktop and wrap cleanly below */.simulation-buttons{flex-wrap:wrap;justify-content:flex-end}.auto-short{display:none}.auto.pythFixed:not(.on),.auto.random:not(.on){color:#805928}@media (max-width:1180px){.auto-label{display:none}.auto-short{display:inline}}@media (max-width:760px){.simulation-buttons{justify-content:flex-start}.auto{flex:1 1 auto;justify-content:center}}
+/* mathematically eliminated: grey, dimmed, labelled — never colour alone */.cave-card .hill-team.dead :is(svg,.team-logo){filter:grayscale(.92) brightness(.8) drop-shadow(0 3px 3px #00000059);opacity:.72}.cave-card .hill-team.dead .rank-bubble{background:#241d38;border-color:#3b3158;color:#8f85ab}.cave-card .hill-team.dead .hill-name{background:#241d38e8;color:#9a90b5}.hill-name em{font-style:normal;font:700 8px 'Noto Sans KR';background:#6b2233;color:#ffd9df;padding:1px 4px;border-radius:3px;margin-left:4px;letter-spacing:.5px}.out-chip{font:700 8px 'Noto Sans KR';background:#f2dfe2;color:#94414f;padding:1px 4px;border-radius:3px;margin-left:5px;vertical-align:middle}.standings tr.out th,.standings tr.out td{opacity:.62}.standings tr.out .out-chip{opacity:1}
+/* save form inside the share sheet */.share-save{display:grid;gap:7px;margin:14px 0 4px;padding:12px;border:1px solid #eee2d4;border-radius:9px;background:#fbf6f0}.share-save label{display:grid;gap:5px;font-size:10px;color:#ad7836}.share-save input{border:1px solid #e9d9c8;border-radius:6px;padding:8px 9px;font-size:12px;background:#fffefb;color:#5a3f1c}.share-save button{background:#7b5e27;color:#fffef2;border-color:#7b5e27;border-radius:7px;padding:9px;font-size:11px;font-weight:600}.share-save button:disabled{opacity:.45}.share-save small{font-size:9px;color:#be9568;line-height:1.7}
+/* prediction vault */.vault-count{display:inline-block;margin-left:5px;background:#7b5e27;color:#fffef2;font:700 9px Outfit;padding:1px 5px;border-radius:8px}.vault-list{list-style:none;display:grid;gap:10px;margin:12px 0 0}.vault-entry{border:1px solid #eee2d4;border-radius:9px;padding:12px;background:#fdf9f6}.vault-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.vault-head strong{display:block;font-size:12px}.vault-head small{display:block;font-size:9px;color:#846a4b;margin-top:3px}.vault-actions{display:flex;gap:5px;flex-shrink:0}.vault-actions button{display:flex;align-items:center;gap:4px;border:1px solid #e8d7c5;border-radius:6px;padding:6px 8px;font-size:10px;background:#fffefb;color:#805928}.vault-delete{color:#a4525f}.vault-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:9px;font-size:10px;color:#b88c5a}.vault-stats b{font-size:12px;color:#7b6a3f}.vault-stats b.good{color:#7b5e27}.vault-stats b.pending{font-size:10px;font-weight:500;color:#85694b}.vault-note{background:#f3ead8;color:#7f6b42;padding:1px 5px;border-radius:4px;font-size:9px}.vault-toggle{margin-top:9px;font-size:10px;color:#805928;text-decoration:underline}.vault-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:10px}.vault-table th,.vault-table td{padding:5px 4px;text-align:left;border-bottom:1px solid #f7e9db}.vault-table th{font-size:9px;color:#85694b;font-weight:500}.vault-table tr.hit td:last-child{color:#7b5e27}.vault-table tr.miss td:last-child{color:#a4525f}.vault-table tr.miss td{color:#c49f77}
+/* ---- mobile: one job at a time, and a calendar you swipe instead of squint at ---- */
+.view-switch{display:none}
+.weekday-inline{display:none}
+@media (max-width:760px){
+ .view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#eceff0;background:#f7ebdf;border:1px solid #ebddce;border-radius:11px;padding:4px;margin:0 0 14px;position:sticky;top:0;z-index:30;box-shadow:0 14px 0 #fcf7f2,0 22px 14px -8px #fcf7f2}
+ .view-switch button{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:8px;font-size:12px;font-weight:700;color:#a77b47}
+ .view-switch button.on{background:#7b5e27;color:#fffef2;box-shadow:0 1px 3px #3f634b40}
+ .view-switch button b{font:700 9px Outfit;background:#ffffff30;padding:2px 5px;border-radius:5px;margin-left:2px}
+ .view-switch button:not(.on) b{background:#eadccc;color:#805928}
+ .season-content.view-calendar .ranking-sidebar{display:none}
+ .season-content.view-ranking .calendar-section{display:none}
+
+ /* the 7-column grid becomes a horizontal strip of day cards that snap into place */
+ .calendar-scroll{overflow:visible;border:0;background:none;border-radius:0}
+ /* flex-start so a 4-game day is not padded out to a 5-game day's height */
+ .calendar-grid{display:flex;align-items:flex-start;min-width:0;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;scrollbar-width:none}
+ .calendar-grid::-webkit-scrollbar{display:none}
+ .calendar-grid .weekday{display:none}
+ .calendar-day{flex:0 0 84%;scroll-snap-align:center;min-height:0;padding:13px 11px 15px;border:1px solid #ede0d2;border-right:1px solid #ede0d2;border-radius:13px;background:#fffefa}
+ /* days with nothing to pick would be empty cards to swipe past */
+ .calendar-day:has(.empty-day){display:none}
+ .date-number{font-size:15px;margin:0 2px 11px;align-items:baseline}
+ .date-number>span{font-size:11px}
+ .weekday-inline{display:inline;font-size:11px;color:#836546;margin-left:1px}
+ .match{margin:7px 0;padding:6px 5px}
+ .match-picks button{padding:12px 2px;font-size:12px}
+ .match-picks button i{width:5px;height:5px}
+ .match-picks .draw{flex:0 0 36px;font-size:11px;padding:12px 0}
+ .calendar-caption:after{content:'옆으로 넘겨 보세요 →'}
+ .terrain-stack{margin-bottom:14px}
+}
+
+/* `.simulation-toolbar span{display:none}` (0,1,1) was outranking `.auto-short` (0,1,0),
+   so the narrow-screen buttons lost their labels and showed bare icons. */
+@media (max-width:1180px){.simulation-toolbar .auto-short{display:inline}}
+@media (max-width:760px){
+ /* taller card on the ranking tab: 4th/5th sat on top of the round-by-round caption */
+ .terrain-stack .mountain-card{height:360px}
+ .mountain-caption{gap:2px 6px;bottom:5px}
+ .auto{font-size:11px;padding:10px 8px;gap:5px}
+}
+
+/* ---- fixtures scroll; the controls above them do not ---- */
+.calendar-head{position:sticky;top:0;z-index:16;background:#fcf7f2;padding-bottom:9px}
+.calendar-head .simulation-toolbar{margin-top:0}
+.team-filter{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.team-filter button{display:flex;align-items:center;gap:5px;border:1px solid #eadccc;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;color:#9e6e32;background:#fffefb;line-height:1.4}
+.team-filter button i{width:6px;height:6px;border-radius:50%;background:var(--team,#b58653)}
+.team-filter button:hover{border-color:#d6bc9e}
+.team-filter button.on{background:var(--team,#7b5e27);border-color:var(--team,#7b5e27);color:var(--team-ink,#fffef2)}
+.team-filter button.on i{background:var(--team-ink,#fff);opacity:.8}
+.calendar-progress{border:1px solid #eee2d4;border-radius:9px;background:#faf2ea;padding:9px 11px}
+.progress-line{display:flex;align-items:center;gap:5px;font-size:11px;color:#ad7836;flex-wrap:wrap}
+.progress-line svg{color:#aa7736;flex-shrink:0}
+.progress-line b{font-weight:800;color:#674820}
+.progress-line .left{color:#7f6b42}
+.progress-line .done{color:#7b5e27;font-weight:700}
+.progress-track{height:4px;border-radius:3px;background:#ede1d3;margin:7px 0 6px;overflow:hidden}
+.progress-track i{display:block;height:100%;background:#b3864f;border-radius:3px;transition:width .3s ease}
+.calendar-progress small{font-size:9px;color:#85694b;line-height:1.7}
+.calendar-progress small b{color:#8b673c}
+
+/* the week grid must fit its column: no sideways scrolling on any screen */
+.calendar-scroll{overflow:visible;border:1px solid #ede0d2;border-radius:10px;background:white}
+.calendar-grid{min-width:0}
+@media (max-width:1150px) and (min-width:761px){
+ .calendar-day{padding:7px 3px}
+ .match{padding:3px 2px;margin:3px 0}
+ .match-picks button{padding:6px 1px;font-size:9px}
+ .match-picks .draw{flex:0 0 22px;font-size:9px;padding:6px 0}
+ .date-number{margin:0 3px 5px}
+}
+@media (max-width:760px){
+ /* one day per row, scrolled down like the rest of the page */
+ .calendar-scroll{border:0;background:none;border-radius:0}
+ .calendar-grid{display:flex;flex-direction:column;align-items:stretch;gap:9px;overflow:visible;scroll-snap-type:none;padding:0}
+ .calendar-grid .weekday{display:none}
+ .calendar-day{flex:none;width:auto;scroll-snap-align:none;border:1px solid #ede0d2;border-radius:12px;background:#fffefa;padding:11px 11px 13px;min-height:0}
+ .calendar-day:has(.empty-day){display:none}
+ .date-number{font-size:14px;margin:0 2px 9px}
+ .calendar-head{top:63px}
+ .team-filter button{padding:7px 10px;font-size:11px}
+ .calendar-progress{padding:8px 10px}
+ .simulation-toolbar>div:first-child{display:none}
+ .calendar-caption:after{content:none}
+}
+
+/* ---- a fixture that has been played: what was predicted next to what happened ---- */
+.result{border:1px solid #ecdecf;border-left-width:3px;border-radius:5px;margin:4px 0;padding:5px;background:#fdf9f6}
+.result.hit{border-left-color:#a27e45;background:#fbf5ee}
+.result.miss{border-left-color:#c2868f;background:#faf4f4}
+.result-score{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:10px;color:#b98d5d}
+.result-score b{font-weight:700;color:#846a4b;white-space:nowrap}
+.result-score b.won{color:var(--team);font-weight:800}
+.result-score span{font:700 11px Outfit;color:#90652e;font-variant-numeric:tabular-nums}
+.result-verdict{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:3px;font-size:8px;color:#85694b}
+.result-verdict b{font-weight:700;color:#a77b47}
+.result-verdict i{font-style:normal;font-weight:700;padding:1px 5px;border-radius:4px}
+.hit .result-verdict i{background:#eee3d5;color:#7b5e27}
+.miss .result-verdict i{background:#f2dfe2;color:#94414f}
+.calendar-day.past{background:#fbf5f0}
+.graded-summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:7px;font-size:10px;color:#b88c5a}
+.graded-summary b{font-weight:700;color:#90652e}
+.graded-summary .hit{color:#7b5e27;font-weight:700}
+.graded-summary .miss{color:#94414f;font-weight:700}
+.graded-summary em{font-style:normal;margin-left:auto;font:800 12px Outfit;color:#674820}
+@media (max-width:1150px) and (min-width:761px){.result{padding:4px 3px}.result-score{font-size:9px}.result-score span{font-size:10px}}
+@media (max-width:760px){.result{padding:8px 9px;margin:6px 0}.result-score{font-size:12px}.result-score span{font-size:13px}.result-verdict{font-size:10px;margin-top:5px}}
+
+/* a finished fixture nobody predicted: the score, stated plainly */
+.result.plain{border-left-color:#e2ceb8;background:#fbf4ee}
+.result-verdict.plain{justify-content:flex-start;color:#8a6941}
+
+/* rank movement against the real as-of standing */
+.rank-move{display:inline-block;margin-left:3px;font:700 8px Outfit;vertical-align:middle}
+.rank-move.up{color:#7b5e27}
+.rank-move.down{color:#a4525f}
+.graded-summary .vault-hint{background:#f7e9db;color:#b88c5a;padding:1px 5px;border-radius:4px;font-size:9px}
+/* B2: at tablet widths the draw button fell to 22px wide — below a usable tap target */
+@media (max-width:1150px) and (min-width:761px){
+ .match-picks button{padding:8px 1px;min-height:30px}
+ .match-picks .draw{flex:0 0 28px;min-height:30px}
+}
+
+/* ---- "만약에…": a concrete way an unlikely finish could happen ---- */
+.if-wrap{position:relative;display:flex}
+.auto.if.on{background:#4c4470;border-color:#4c4470;color:#fffef2}
+.if-backdrop{position:fixed;inset:0;z-index:40}
+.if-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:41;width:330px;max-width:calc(100vw - 32px);background:#fffefb;border:1px solid #ebddce;border-radius:12px;box-shadow:0 14px 40px #2a3a2a26;padding:14px;max-height:min(460px,70vh);overflow-y:auto}
+.if-lead{font-size:10px;color:#b88c5a;line-height:1.75;margin:0 0 12px}
+.if-lead b{color:#90652e}
+.if-lead sup{font-size:7px}
+.if-group+.if-group{margin-top:13px;padding-top:12px;border-top:1px solid #f8ecdf}
+.if-group h4{margin:0 0 7px;font-size:11px;color:#90652e;font-weight:700}
+.if-row{display:flex;align-items:center;gap:7px;width:100%;padding:9px 10px;border-radius:8px;font-size:12px;color:#6d4c22;text-align:left}
+.if-row+.if-row{margin-top:3px}
+.if-row:hover:not(:disabled){background:#f9f1e8}
+.if-row:disabled{opacity:.42;cursor:default}
+.if-row i{width:8px;height:8px;border-radius:50%;background:var(--team,#b58653);flex-shrink:0}
+.if-row b{font-weight:700;min-width:32px}
+.if-chance{margin-left:auto;font:600 10px Outfit;color:#b88c5a;font-variant-numeric:tabular-nums}
+.if-row em{font-style:normal;font-size:10px;color:#936d3f;font-weight:600;min-width:38px;text-align:right}
+@media (max-width:760px){.if-menu{right:auto;left:0;width:min(330px,calc(100vw - 32px))}}
+
+/* a level finish that KBO settles with an extra game, rather than on paper */
+.tiebreak-chip{display:inline-block;margin-left:5px;font:700 8px 'Noto Sans KR';background:#ece4f6;color:#5a4a86;padding:1px 5px;border-radius:3px;vertical-align:middle;white-space:nowrap}
+.tie-h2h{margin-left:4px;font:600 7px 'Noto Sans KR';color:#85694b;vertical-align:super}
+
+/* if-menu: rounds in order, each listing only the clubs that can actually get there */
+.if-group h4{display:flex;align-items:baseline;gap:6px}
+.if-group h4 span{font:600 9px Outfit;color:#85694b}
+.if-busy{font-size:11px;color:#b88c5a;padding:14px 4px;text-align:center}
+.if-now{margin-left:auto;font:600 9px Outfit;color:#c6a179;white-space:nowrap}
+.if-only{background:#f3e3e6;color:#94414f;font:700 9px 'Noto Sans KR';padding:2px 6px;border-radius:4px;white-space:nowrap}
+.if-narrow{background:#f4ecda;color:#7f6b42;font:700 9px 'Noto Sans KR';padding:2px 6px;border-radius:4px;white-space:nowrap}
+.if-row.only{background:#fdf6f7}
+.if-row.only:hover{background:#faecee}
+.if-lands{font-style:normal;color:#936d3f;font-weight:700}
+
+/* the two places KBO replays, kept apart from the ordinary finishes */
+.if-group.ties h4{color:#5a4a86}
+.if-group.ties h4 span{color:#9b8fbe}
+.if-row.tie{background:#f8f5fc}
+.if-row.tie:hover{background:#f1ecf9}
+.if-row.tie b{min-width:74px;color:#4a3f6e}
+.if-vs{margin-left:auto;font:700 10px 'Noto Sans KR';color:#7a6ca6}
+.if-tienote{font-size:9px;color:#85694b;line-height:1.7;margin:8px 2px 0}
+
+/* Asian Games call-up window. An inset rule, not a fill, so the "already played" shading on the
+   same day still reads — the two facts stack instead of overwriting each other. */
+.calendar-day.callup{box-shadow:inset 0 3px 0 #c9a227}
+.calendar-day.callup .date-number{position:relative}
+.calendar-day.callup .date-number::after{content:'아시안게임';margin-left:auto;font:700 8px 'Noto Sans KR';color:#8a7016;background:#f6edcf;padding:1px 5px;border-radius:3px;white-space:nowrap}
+/* the narrow desktop columns cannot hold the full word beside the date */
+@media (max-width:1150px) and (min-width:761px){.calendar-day.callup .date-number::after{content:'AG'}}
+.calendar-day.callup.past .date-number::after{opacity:.55}
+.callup-legend{display:flex;align-items:center;gap:5px;margin-top:3px}
+.callup-legend i{width:14px;height:3px;border-radius:2px;background:#c9a227;flex-shrink:0}
+@media (max-width:760px){.calendar-day.callup{box-shadow:inset 0 4px 0 #c9a227}}
+
+/* ---- desktop: one scrolling page, not two scrolling panes ----
+   The panes each had their own scrollbar inside a viewport-height shell, which meant a full-page
+   screenshot only ever caught whatever happened to be scrolled into view. The page now grows to
+   its content and scrolls as a whole; the sidebar rides along with `sticky` so the table is still
+   there while you work down the calendar, and a capture gets everything. */
+@media (min-width:1000px){
+ .season-app{height:auto;min-height:100dvh;overflow:visible}
+ .season-app main{flex:none;display:block}
+ .season-content{display:grid;flex:none;align-items:start}
+ .ranking-sidebar{position:sticky;top:14px;min-height:0;overflow:visible;padding-right:0}
+ .calendar-section{min-height:0;overflow:visible;padding-right:0}
+ .season-footer{margin-top:26px}
+}
+
+/* What last night's results settled: places a club can no longer finish in. */
+.shifts{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:0 0 12px;padding:10px 13px;
+ border:1px solid #e6e0cd;border-left:3px solid #c9a227;border-radius:9px;background:#fdfaf1;font-size:11px}
+.shifts>b{font-weight:800;color:#8a7016;font-size:10px;letter-spacing:-.2px}
+.shifts span{display:flex;align-items:center;gap:5px;color:#90652e}
+.shifts span i{width:7px;height:7px;border-radius:50%;background:var(--team,#b58653);flex-shrink:0}
+.shifts em{font-style:normal;font-weight:700;color:#674820}
+.shifts small{color:#85694b;font-size:10px}
+@media (max-width:760px){.shifts{font-size:10px;padding:9px 11px;gap:5px 9px}}
+
+/* Folded history: the phone shows the latest finished day and hides the rest behind this button.
+   The desktop grid has the room, so the control never appears there and nothing is hidden. */
+.show-past{display:none}
+@media (max-width:760px){
+ .show-past{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;
+  padding:10px;border:1px dashed #e5d3bf;border-radius:10px;background:#fcf6f0;
+  font:600 11px 'Noto Sans KR';color:#a67134}
+ .show-past:hover{background:#f8eee2;border-color:#dac2a6}
+ .calendar-grid.hide-past .calendar-day.past-extra{display:none}
+}
+
+/* Phone polish, from a pass over the rendered page at 390px.
+   - the snapshot notice was a flex row, so its three phrases became flex items that wrapped
+     mid-word ("KBO 공식 기 / 록"); as a block it simply flows as one sentence
+   - the header's icon-only button had a 27x17 hit area, well under a fingertip
+   - 6px rank bubbles on the mountain were below the point of being readable at all */
+@media (max-width:850px){
+ /* a taller hit area, but the row is already near the edge of 390px: without nowrap the extra
+    padding tipped the header into wrapping every label down the middle ("내 예 / 측") */
+ .logo,.header-actions>button{white-space:nowrap}
+ .header-actions>button{min-height:40px;padding:0 6px}
+ .header-actions>button:first-child{min-width:40px;padding:0;justify-content:center}
+}
+@media (max-width:760px){
+ .snapshot-strip{display:block;line-height:1.7}
+ .snapshot-strip .status-dot{display:none}
+ .rank-bubble{font-size:8px}
+ .rank-bubble span{font-size:7px}
+}
+
+/* Leaves coming off the hillside. Six of them on staggered delays reads as weather rather than as
+   six identical sprites; each is a rotated square with one rounded corner, which is enough of a
+   leaf at 9px. Purely decorative, so it sits behind the clubs and never takes pointer events. */
+.leaf-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.leaf-fall i{position:absolute;top:-14px;width:9px;height:9px;border-radius:0 100% 0 100%;
+ background:#b4571f;opacity:0;animation:leaf-drift 13s linear infinite}
+.leaf-fall i:nth-child(2n){background:#d08a2a;width:7px;height:7px;animation-duration:16s}
+.leaf-fall i:nth-child(3n){background:#94401c;animation-duration:11s}
+@keyframes leaf-drift{
+ 0%{transform:translate(0,0) rotate(0);opacity:0}
+ 8%{opacity:.85}
+ 50%{transform:translate(-22px,120px) rotate(180deg)}
+ 85%{opacity:.7}
+ 100%{transform:translate(14px,250px) rotate(360deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.leaf-fall{display:none}}
+
+/* A game that was called off. It is not pickable — the fixture has gone back to the unassigned pool
+   to be replayed — so this is a flat note, deliberately without the raised look of a real card, and
+   it carries KBO's own wording (우천취소, 폭염취소) rather than a label of our own. */
+.called-off{border:1px dashed #d9c9ae;border-radius:5px;margin:3px 0;padding:4px 3px;background:#f7f0e3;text-align:center}
+.called-teams{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.called-teams span{font-size:10px;font-weight:700;color:#8b7554;white-space:nowrap}
+.called-teams span i{display:inline-block;width:4px;height:4px;background:var(--team);border-radius:50%;margin-right:3px;vertical-align:middle;opacity:.55}
+.called-teams b{font:700 8px 'Noto Sans KR';color:#9a6437;background:#f0e0c6;padding:1px 4px;border-radius:3px;white-space:nowrap}
+.called-off small{display:block;font:8px 'Noto Sans KR';color:#8b7554;margin-top:2px}
+@media (max-width:760px){
+ .called-off{padding:9px 10px;margin:6px 0}
+ .called-teams span{font-size:12px}
+ .called-teams b{font-size:10px;padding:2px 6px}
+ .called-off small{font-size:10px;margin-top:4px}
+}
+
+/* Asian Games — a temporary section that takes over the page while the tournament is on. */
+.ag-banner{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 16px;
+ border:1px solid #e0c78f;border-radius:11px;background:linear-gradient(95deg,#fbf0d6,#fdf7ea);text-align:left}
+.ag-banner:hover{border-color:#cfae6a;background:linear-gradient(95deg,#f9e9c6,#fdf5e4)}
+.ag-banner b{font-size:13px;color:#7a5410;white-space:nowrap}
+.ag-banner span{font-size:10px;color:#9a7c45}
+.ag-banner em{margin-left:auto;font:700 11px 'Noto Sans KR';font-style:normal;color:#8a5f1c;white-space:nowrap}
+@media (max-width:760px){.ag-banner{flex-wrap:wrap;gap:3px 10px;padding:11px 13px}.ag-banner span{width:100%;order:3}}
+
+.ag{max-width:860px;margin:0 auto;padding:6px 0 30px}
+.ag-head{display:flex;align-items:flex-start;gap:14px;margin:14px 0 20px}
+.ag-head h2{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.8px;margin:6px 0 8px}
+.ag-head p{font-size:12px;line-height:1.85;color:#7c6a4d;max-width:60ch}
+.ag-back{margin-left:auto;flex-shrink:0;font-size:11px;font-weight:700;color:#7a5a2c;border:1px solid #e3d5b8;border-radius:8px;padding:9px 12px;background:#fffdf6}
+.ag-back:hover{background:#f8f0de}
+.ag h3{font-size:14px;margin:26px 0 9px;color:#5c4620}
+.ag-note{font-size:11px;line-height:1.85;color:#8b7554;margin:0 0 12px}
+.ag-table{width:100%;border-collapse:collapse;background:#fffdf7;border:1px solid #ebe0c9;border-radius:10px;overflow:hidden}
+.ag-table th,.ag-table td{padding:10px 8px;font-size:12px;text-align:center;border-bottom:1px solid #f1e8d6}
+.ag-table thead th{font-size:10px;color:#9a8460;background:#faf3e4;font-weight:500}
+.ag-table tbody th{text-align:left;font-weight:700}
+.ag-table tbody th i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--nat);margin-right:7px;vertical-align:middle}
+.ag-table tr.through{background:#fbf6e8}
+.ag-rank{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:6px;font:700 11px Outfit;color:#8b7554}
+.ag-rank.on{background:#e9f0dc;color:#47683d}
+.ag-games{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.ag-games li{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fffdf7;border:1px solid #ebe0c9;border-radius:9px;flex-wrap:wrap}
+.ag-date{font:600 11px Outfit;color:#a08a63;min-width:38px}
+.ag-games b{font-size:13px;color:var(--nat)}
+.ag-games small{margin-left:auto;font-size:10px;color:#9a8460}
+.ag-source{color:#a08a63}
+@media (max-width:760px){
+ .ag-head{flex-wrap:wrap}.ag-back{margin-left:0;order:-1}
+ .ag-games small{margin-left:0;width:100%}
+}
+
+
+/* One colour pair carries the whole page: blue = 한국 reaches the final, grey = it does not. Club
+   colours survive only in the standings, where they identify a team rather than judge an outcome. */
+.ag{--in:#2f6fc4;--out:#bdb6a8}
+.ag-table td.plus{color:#47683d}
+.ag-table td.minus{color:#94502a}
+.ag-table tr.through{background:#eef4fb}
+.ag-rank.on{background:#dfeaf7;color:#2f6fc4}
+.ag-case{margin:14px 0;padding:15px 17px;border:1px solid #e6ddc9;border-radius:12px;background:#fffdf7}
+.ag-case h3{margin:0 0 9px;font-size:14px}
+.ag-case.in{border-color:#bfd3ec;background:#f5f9fd}
+.ag-case.in h3{color:var(--in)}
+.ag-case.out{border-color:#ded8cc;background:#f8f7f3}
+.ag-case.out h3{color:#7c7566}
+.ag-case.calc{border-color:#dfcc9f;background:#fdf9ef}
+.ag-case.calc h3{color:#8a6420}
+.ag-when{display:flex;flex-wrap:wrap;gap:7px 14px;margin:0 0 9px}
+.ag-when span{display:flex;align-items:center;gap:6px;font-size:13px;color:#5c5340}
+.ag-when span i{width:8px;height:8px;border-radius:50%;background:var(--nat);flex-shrink:0}
+.ag-when span b{color:var(--nat)}
+.ag-when em{font-style:normal;font-size:11px;color:#9a8460;background:#f2ece0;padding:3px 8px;border-radius:5px}
+.ag-case-why{margin:0;font-size:12px;line-height:1.85;color:#7c6a4d}
+.ag-case.in .ag-case-why b{color:var(--in)}
+.ag-grid-scroll{position:relative;overflow-x:auto;padding:14px 0 0 22px}
+.ag-grid{display:grid;grid-template-columns:20px repeat(var(--n),minmax(17px,1fr));gap:1px;
+ min-width:270px;max-width:calc(20px + var(--n) * 25px)}
+.ag-grid-corner{background:transparent}
+.ag-grid-top,.ag-grid-side{display:flex;align-items:center;justify-content:center;font:600 9px Outfit;color:#a08a63}
+.ag-grid-side{justify-content:flex-end;padding-right:4px}
+.ag-grid-cell{aspect-ratio:1;border-radius:2px}
+.ag-grid-cell.in{background:var(--in)}
+.ag-grid-cell.out{background:var(--out)}
+.ag-grid-cell.o-1{background:#a9a294}
+.ag-grid-cell.o-2{background:#d6d0c3}
+.ag-grid-cell.none{background:#ece5d6}
+.ag-grid-axis-x{font:700 10px 'Noto Sans KR';color:#8b7554;margin-top:7px;padding-left:21px}
+.ag-grid-axis-y{position:absolute;left:0;top:40%;writing-mode:vertical-rl;
+ font:700 10px 'Noto Sans KR';color:#8b7554}
+.ag-legend{list-style:none;padding:0;margin:8px 0 0 21px;display:flex;gap:16px}
+.ag-legend li{display:flex;align-items:center;gap:6px;font-size:11px;color:#8b7554}
+.ag-legend i{width:11px;height:11px;border-radius:3px}
+.ag-legend i.in{background:var(--in)}
+.ag-legend i.out{background:var(--out)}
+.ag-legend i.o-1{background:#a9a294}
+.ag-legend i.o-2{background:#d6d0c3}
+.ag-legend b{color:#5c5340}
+.ag-more{margin-top:20px;border:1px solid #ebe0c9;border-radius:10px;background:#fffdf7;padding:12px 15px}
+.ag-more summary{font-size:12px;font-weight:700;color:#7a5a2c;cursor:pointer}
+.ag-more p{font-size:11px;line-height:1.9;color:#8b7554;margin:11px 0 0}
+.ag-partners{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:11px 0 0;
+ padding-top:11px;border-top:1px solid #dbe6f2;font-size:12px}
+.ag-partners>span{font-weight:700;color:#7c6a4d;margin-right:2px}
+.ag-partners b{color:var(--in)}
+.ag-partners em{font-style:normal;font-size:11px;color:#8b8578}
+.ag-partners em::after{content:'·';margin-left:8px;color:#c5bfb2}
+.ag-partners em:last-child::after{content:''}
+.ag-legend{flex-wrap:wrap;gap:6px 14px}
+.ag-stale{margin:0 0 12px;padding:11px 14px;border:1px solid #e0c08f;border-radius:10px;
+ background:#fdf3de;font-size:12px;line-height:1.8;color:#8a6420}
+.ag-stale b{color:#7a5410}
+.ag-done{display:grid;gap:5px;margin:0 0 14px;padding:13px 16px;border:1px solid #bfd3ec;
+ border-radius:11px;background:#eef4fb}
+.ag-done>b{font-size:14px;color:#2f6fc4}
+.ag-done span{font-size:11px;line-height:1.8;color:#6f7f92}
+.ag-done span b{color:#2f6fc4}
+
+/* Asian Games medal games shown on the KBO calendar for reference only. Deliberately unlike a
+   fixture card — no pick buttons, no hover — because these results never touch the standings. */
+.ag-fixture{border:1px solid #d8c8e2;border-radius:5px;margin:3px 0;padding:5px 4px;background:#f8f3fb}
+.ag-fixture-head{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-bottom:3px}
+.ag-fixture-head b{font:700 7px 'Noto Sans KR';color:#7c5b93;background:#eee0f5;padding:1px 4px;border-radius:3px;white-space:nowrap}
+.ag-fixture-head span{font:8px Outfit;color:#9a86a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-fixture-teams{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.ag-fixture-teams span{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--nat);white-space:nowrap}
+.ag-fixture-teams span i{width:4px;height:4px;border-radius:50%;background:var(--nat);flex-shrink:0}
+.ag-fixture-teams em{font-style:normal;font-size:8px;color:#a996b4}
+@media (max-width:760px){
+ .ag-fixture{padding:9px 10px;margin:6px 0}
+ .ag-fixture-head b{font-size:9px}.ag-fixture-head span{font-size:10px}
+ .ag-fixture-teams span{font-size:12px}.ag-fixture-teams em{font-size:10px}
+}

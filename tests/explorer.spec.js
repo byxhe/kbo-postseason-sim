@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+test('single 3D canvas survives nationwide and stadium round trip',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/legacy.html');
+  const map=page.locator('.continuous-map');
+  await expect(page.locator('.map-loading')).toHaveCount(0,{timeout:30000});
+  await expect(map.locator('canvas')).toHaveCount(1);
+  const instance=await map.getAttribute('data-map-instance');
+  await page.evaluate(()=>window.originalMapCanvas=document.querySelector('.continuous-map canvas'));
+  await page.getByRole('button',{name:'구장으로 확대',exact:true}).click();
+  await expect.poll(async()=>Number(await map.getAttribute('data-zoom')),{timeout:20000}).toBeGreaterThan(17.9);
+  await expect.poll(async()=>Number(await map.getAttribute('data-pitch'))).toBeGreaterThan(55);
+  await page.waitForTimeout(6000);
+  await page.screenshot({path:'test-results/stadium.png'});
+  await page.getByRole('button',{name:'항공영상 켜짐',exact:true}).click();
+  await expect(page.getByRole('button',{name:'항공영상 꺼짐',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'전국 지도로',exact:true}).click();
+  await expect.poll(async()=>Number(await map.getAttribute('data-zoom')),{timeout:20000}).toBeLessThan(6.4);
+  await expect(map).toHaveAttribute('data-map-instance',instance);
+  expect(await page.evaluate(()=>window.originalMapCanvas===document.querySelector('.continuous-map canvas'))).toBe(true);
+  expect(errors).toEqual([]);
+});
+test('wheel and buttons zoom continuously; mobile fits',async({page})=>{
+  await page.goto('/legacy.html');
+  const map=page.locator('.continuous-map');
+  await expect(page.locator('.map-loading')).toHaveCount(0,{timeout:30000});
+  await page.getByRole('button',{name:'지도 확대',exact:true}).click();
+  await expect.poll(async()=>Number(await map.getAttribute('data-zoom'))).toBeGreaterThan(7.3);
+  await page.mouse.move(800,550);await page.mouse.wheel(0,-450);
+  await expect.poll(async()=>Number(await map.getAttribute('data-zoom'))).toBeGreaterThan(7.7);
+  await expect(map.locator('canvas')).toHaveCount(1);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
